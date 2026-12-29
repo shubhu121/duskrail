@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#201832" />
+    <meta
+      name="description"
+      content="An endless pixel-art railway. Ride through mountain passes, watch the sky, and take a postcard home."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <title>Duskrail</title>
+  </head>
+  <body>
+    <canvas aria-label="A steam train crossing mountain lakes on an endless viaduct"></canvas>
+    <header>
+      <h1><img src="./mark.svg" alt="" />Duskrail</h1>
+      <nav aria-label="View controls">
+        <button id="audio" aria-label="Turn sound on"></button>
+        <button id="camera" aria-label="Save postcard"></button>
+        <button id="screen" aria-label="Full screen"></button>
+        <button id="help" aria-label="Travel guide"></button>
+      </nav>
+    </header>
+    <footer>
+      <section aria-live="polite">
+        <div class="eyebrow"><span id="pin"></span><span id="number"></span></div>
+        <h2 id="name"></h2>
+      </section>
+      <nav class="player" aria-label="Ride controls">
+        <button id="prev" class="key" aria-label="Previous route"></button>
+        <button id="play" class="key" aria-label="Pause"></button>
+        <button id="next" class="key" aria-label="Next route"></button>
+      </nav>
+      <div class="selector">
+        <button
+          class="key"
+          id="sky"
+          aria-label="Change sky"
+          aria-expanded="false"
+          aria-controls="skies"
+        ></button>
+        <div id="skies" class="panel" hidden></div>
+      </div>
+    </footer>
+    <dialog class="panel" aria-labelledby="guide">
+      <button id="close" aria-label="Close guide"></button>
+      <div class="eyebrow">Duskrail</div>
+      <h2 id="guide">Travel guide</h2>
+      <p>
+        405 routes, five skies, no last stop. Tap the sky to send a shooting star, or the train to blow
+        its whistle with sound on.
+      </p>
+      <dl>
+        <dt>Switch route</dt>
+        <dd>← &nbsp; →</dd>
+        <dt>Surprise route</dt>
+        <dd>R</dd>
+        <dt>Play / pause</dt>
+        <dd>Space</dd>
+        <dt>Sound</dt>
+        <dd>M</dd>
+        <dt>Change sky</dt>
+        <dd>T</dd>
+        <dt>Save postcard</dt>
+        <dd>C</dd>
+        <dt>Hide controls</dt>
+        <dd>H</dd>
+      </dl>
+      <button class="key" id="random">Surprise me</button>
+    </dialog>
+    <div role="status" id="notice"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,382 @@
+@import '@fontsource/jersey-10/latin-400.css';
+@import '@fontsource/silkscreen/latin-400.css';
+
+:root {
+  --cream: #fff4dc;
+  --gold: #ffbb80;
+  --ink: #18132e;
+  --margin: clamp(24px, 3.25vw, 76px);
+  background: var(--ink);
+  font:
+    24px/1 'Jersey 10',
+    monospace;
+  color: var(--cream);
+  user-select: none;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2 {
+  margin: 0;
+  font-weight: 400;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  inset: 0;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+header,
+footer {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--margin);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  text-shadow: 0 3px #1a112f8c;
+}
+header {
+  top: 0;
+  padding-top: max(env(safe-area-inset-top), 3.8vh);
+  padding-bottom: 5vh;
+  background: linear-gradient(#110d343d, transparent);
+}
+footer {
+  bottom: 0;
+  padding-top: 9vh;
+  padding-bottom: max(env(safe-area-inset-bottom), 5.4vh);
+  background: linear-gradient(transparent, #0e0c22c4);
+}
+nav,
+.selector,
+.key,
+h1,
+.eyebrow,
+#skies button {
+  display: flex;
+  align-items: center;
+}
+nav,
+.selector {
+  pointer-events: auto;
+}
+.clean :is(header, footer) {
+  opacity: 0;
+  visibility: hidden;
+}
+nav {
+  gap: clamp(5px, 1vw, 22px);
+}
+h1 {
+  font-size: 52px;
+  gap: 14px;
+}
+h1 img {
+  width: 42px;
+  filter: drop-shadow(0 3px #1a112f80);
+}
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 2px dashed var(--cream);
+  outline-offset: 5px;
+}
+header button,
+#close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 3px #160c3280);
+}
+svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+.eyebrow {
+  font:
+    16px/1 'Silkscreen',
+    monospace;
+  color: var(--gold);
+  gap: 7px;
+  letter-spacing: 0.045em;
+}
+.eyebrow svg {
+  width: 18px;
+  height: 18px;
+}
+h2 {
+  font-size: 46px;
+  margin-top: 6px;
+}
+.player {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 16px;
+}
+footer section {
+  max-width: calc(50% - 126px);
+}
+.key,
+.panel {
+  border: 2px solid #9784ad99;
+  background: #241e40e8;
+  box-shadow:
+    0 4px 0 #09071d,
+    inset 0 -4px #15112f,
+    inset 0 2px #ffffff0f;
+  border-radius: 9px;
+}
+.key {
+  justify-content: center;
+  height: 54px;
+  min-width: 54px;
+  padding-bottom: 3px;
+}
+#play {
+  width: 68px;
+  height: 64px;
+  color: #341d37;
+  background: #ffb77b;
+  box-shadow:
+    0 4px #0d0923,
+    inset 0 -5px #de715b,
+    inset 0 2px #ffdf9e;
+  border-color: #ffcd8a;
+  padding-bottom: 4px;
+}
+#play svg {
+  width: 30px;
+  height: 30px;
+}
+.selector {
+  position: relative;
+}
+#sky {
+  gap: 12px;
+  font-size: 26px;
+  padding-inline: 18px;
+  min-width: 156px;
+}
+#sky svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+}
+#sky[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.sun {
+  width: 24px;
+  height: 24px;
+  background: var(--color, var(--gold));
+  mask: url('./sun.svg') center / contain no-repeat;
+}
+.moon {
+  mask: url('./moon.svg') center / contain no-repeat;
+}
+#skies {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  padding: 6px;
+  background: #201933;
+}
+#skies button {
+  gap: 12px;
+  padding: 10px 18px;
+  width: 100%;
+  border-radius: 4px;
+}
+#skies button[aria-pressed='true'] {
+  color: var(--gold);
+  background: #3b3057;
+}
+@media (hover: hover) {
+  button:hover {
+    color: var(--gold);
+  }
+  .key:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+  }
+}
+button:active {
+  translate: 0 2px;
+}
+dialog {
+  color: inherit;
+  padding: 32px;
+  width: min(390px, 92vw);
+  background: var(--ink) !important;
+}
+#close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+dialog::backdrop {
+  background: #09061eb0;
+}
+dialog p {
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #e4d8ee;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 9px;
+  font-size: 22px;
+}
+dd {
+  text-align: right;
+  color: var(--gold);
+}
+#random {
+  width: 100%;
+}
+#notice {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 10px 18px;
+  background: #18132ee0;
+  border-radius: 6px;
+  pointer-events: none;
+}
+#notice:empty {
+  display: none;
+}
+@media (max-width: 850px) {
+  footer section {
+    max-width: calc(50% - 94px);
+  }
+  .player {
+    gap: 10px;
+  }
+  .key {
+    min-width: 44px;
+    height: 44px;
+  }
+  #play {
+    width: 54px;
+    height: 52px;
+  }
+  h2 {
+    font-size: 34px;
+  }
+  #sky {
+    min-width: 124px;
+    padding-inline: 10px;
+    gap: 8px;
+    font-size: 22px;
+  }
+}
+@media (max-width: 670px) {
+  :root {
+    --margin: 5vw;
+  }
+  h1 {
+    font-size: 36px;
+    gap: 8px;
+  }
+  h1 img {
+    width: 29px;
+  }
+  header button {
+    width: 35px;
+  }
+  header svg {
+    width: 22px;
+    height: 22px;
+  }
+  header nav {
+    gap: 2px;
+  }
+  .eyebrow {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: clamp(26px, 7.9vw, 38px);
+  }
+  footer {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+  footer section {
+    max-width: calc(100% - 125px);
+  }
+  .player {
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    gap: 18px;
+  }
+  #sky {
+    min-width: unset;
+    padding-inline: 9px;
+    gap: 6px;
+    font-size: 20px;
+  }
+  #sky svg {
+    margin: 0;
+  }
+}
+@media (max-height: 540px) and (min-width: 530px) {
+  footer section {
+    max-width: calc(50% - 94px);
+  }
+  h1 {
+    font-size: 34px;
+  }
+  h1 img {
+    width: 30px;
+  }
+  footer {
+    padding-bottom: 14px;
+  }
+  .player {
+    bottom: auto;
+    gap: 8px;
+  }
+  header {
+    padding-top: 8px;
+  }
+  h2 {
+    font-size: 26px;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  #skies button {
+    padding: 5px 12px;
+  }
+}
+@media (max-height: 540px) and (max-width: 529px) {
+  footer {
+    padding-bottom: 10px;
+  }
+  .player {
+    bottom: 76px;
+  }
+  #skies button {
+    padding-block: 6px;
+  }
+}
